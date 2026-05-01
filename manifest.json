@@ -1,0 +1,42 @@
+{
+  "manifest_version": 3,
+  "name": "Tether LinkedIn Connector",
+  "version": "1.1",
+  "description": "Add LinkedIn connections easily to your Tether CRM via Google Drive AppData.",
+  "key": "MIIEvQIBADANBgkqhkiG9w0BAQEFAASCBKcwggSjAgEAAoIBAQDl1DJSTUmpLCNMih1lBncXbELOvFHMb6qB77VNCIhhumcTShNyJei0g73fZ9nXDAIJGPKsXQPfamiM6oGdaJ9967g1C9RIeIZklHVWOY7o08FpgGa6yQ1VZp0Dh/AFb3u8iY8lSiClFrIbEpZUtwCj/yz5wNYWhChYAusRrq1UHcewkEB+iuJEPB8aE7vQZajyZh2tqURYSkviL8VzUHelWHYaI56BcQ74BiIqeKBBxiQ2Lumw3FBwKEkQG6Y37lkaZdDJEgLdid6ETN9XEtWjdeXkfRVHdCVs/wjrPrcxfIvYKSqJF5SWf8EMIGh0gyGTN6O9n3AnIbbGJe7OQ/WjAgMBAAECggEAKqr9eKgen8iw+Pm/QU00+OVBde4iZYjpp9vf1eBaqYIYts0O1SdSj4jRzFMUb0csbZHzI6rVGDpCFL9ItveAfLkxZq++hoHRuYSSUCK5dGIzyylqaQ0Aa7V0Ov6WwfuThkoniC2958hR4pLN1AZxmQC70dZKKL36W3SXPZ4nUbEnmRcZUNWuEtm0u/zSc6TBT8dNb8asB1lqEAQrmih/JCqW5h3LyhHLh0J/x01xf9liC49N9Kry/XTMAb+p7N4EJGDizKJucBwau9vzBEh7wxmkNqhXABtLEgkRGMmQiVg2aSYGL3lAuxbd6k+Xo7K+8but4NUwxxGa5c4K0ECTkQKBgQD2ZydWryLWEndhT4oJuEzsyLnZ02q5eBR+o94192F111bfCATrjlTt7IcLaxggRg67MZ3DUitmDK2j7pSc3/cfvTE2ZsnsNsVJ0ALt+FTWlKNNSwEAKykdhFbIgclsFZYMnAawiX79WEwJkeMunfkZl+3CDlVX00w4/hkDubAu2QKBgQDux8kaHuBmvdxmT6ZHzwS/WYb0p4NphrHI68rzhl4doJs/ZrAs1xe4EpYmAZDVjIUP/yGVCymG6+kI74rJ3832ouQejKxjGe6qSudOuNPAUua5q0CWSjfmvfaPx6SFxZjyYc8gxrF6OIzzD31r7e2aOWMYpx/P0P72gNnBeiGy2wKBgQDyv5tU3gOu7NBpsQeoHcbDO9lFDPDGudNPFDeV6Ro+EyEFZwwZ2MY5A93jVOWW3g4jQ3VOeQRCbFkg+Km2hzsaLLRwCQIDUc45stFACnfiUtszCaJ5vQurhbZNoPeEIRwLXieFAmB2TOfUQcKUKZPAMBpPJPnVJVihiUuxjN1SuQKBgGWAsgETjQq/vLgVNbcizn7U/OR1bQxnwJ2LdmuM++cWRchuy4dUK/YImKExWzMcF9hT+R+VbiK3mAk/Yr0sES690cEWxZUfCfCEBM3XDdScqQ3WOY9pn1fL+srl8A8Zj0nBwD3LmNg+v9P3CrbdnnpH2NM6/+/khO2emnJ/i2GvAoGAAlC9qFuMdBSLRoPxbctIvI37/fWmSdNJHMpPIFT3rOVX0qDczw9c3WMKuCvhQIFwFYeqto27LzSGjOmitvy3xpZ728Dyz88a056Np1nfqzDyPgnaKtjBzM10i/O1nnMxv8QRhTu/nSJt4fYIBHNWRqy5RqoBCyhR2yyIEcQq3qw=",
+  "icons": {
+    "16": "assets/logo.png",
+    "48": "assets/logo.png",
+    "128": "assets/logo.png"
+  },
+  "action": {
+    "default_popup": "src/popup.html",
+    "default_icon": "assets/logo.png"
+  },
+  "background": {
+    "service_worker": "src/background.js",
+    "type": "module"
+  },
+  "permissions": [
+    "identity",
+    "storage",
+    "scripting"
+  ],
+  "host_permissions": [
+    "https://www.linkedin.com/in/*"
+  ],
+  "oauth2": {
+    "client_id": "784215071426-s4lo2soq3uorsuc5edtr72g2k0gi613m.apps.googleusercontent.com",
+    "scopes": [
+      "https://www.googleapis.com/auth/drive.appdata"
+    ]
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://www.linkedin.com/in/*"],
+      "js": ["src/content.js"],
+      "css": ["src/content-styles.css"],
+      "run_at": "document_idle"
+    }
+  ]
+}

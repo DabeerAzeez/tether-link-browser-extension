@@ -1,0 +1,86 @@
+:root {
+  --warm-50: #fbf8f4;
+  --warm-100: #f4ede0;
+  --warm-200: #e8dac1;
+  --warm-300: #d8c19b;
+  --warm-400: #c3a375;
+  --warm-500: #a98458;
+  --warm-600: #8c6a45;
+  --warm-700: #6d5238;
+  --warm-800: #4d3a29;
+  --warm-900: #2e231b;
+
+  --sage-50: #f4f7f2;
+  --sage-100: #e6ede1;
+  --sage-200: #cddbc5;
+  --sage-300: #a9c097;
+  --sage-400: #83a26d;
+  --sage-500: #63854e;
+  --sage-600: #4d6a3d;
+  --sage-700: #3e5432;
+  --sage-800: #34442c;
+  --sage-900: #2c3826;
+
+  --white: #ffffff;
+  --shadow: rgba(46, 35, 27, 0.08);
+
+  --cat-close: #c86b3a;
+  --cat-casual: #d9a441;
+  --cat-professional: #4b7a8c;
+  --cat-family: #7a9b64;
+  --cat-other: #8d7a9b;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --warm-50: #12100e;
+    --warm-100: #1c1916;
+    --warm-200: #2a2622;
+    --warm-300: #3d3630;
+    --warm-400: #4d443a;
+    --warm-500: #8c6a45;
+    --warm-600: #a98458;
+    --warm-700: #c3a375;
+    --warm-800: #e8dac1;
+    --warm-900: #fbf8f4;
+
+    --sage-50: #1a2218;
+    --sage-100: #232e1f;
+    --sage-200: #2d3b28;
+    --sage-300: #3e5432;
+    --sage-400: #4d6a3d;
+    --sage-500: #63854e;
+    --sage-600: #83a26d;
+    --sage-700: #a9c097;
+    --sage-800: #cddbc5;
+    --sage-900: #e6ede1;
+
+    --white: #1c1916;
+    --shadow: rgba(0, 0, 0, 0.4);
+
+    --cat-close: #f0a881;
+    --cat-casual: #f5d18a;
+    --cat-professional: #8cc4d9;
+    --cat-family: #b6d4a1;
+    --cat-other: #ccbad9;
+  }
+}
+
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  background-color: var(--warm-50);
+  color: var(--warm-900);
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+button, a {
+  transition: all 120ms ease;
+}
+
+button:focus, input:focus, select:focus, textarea:focus {
+  outline: none;
+}

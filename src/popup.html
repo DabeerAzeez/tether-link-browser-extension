@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <link rel="stylesheet" href="theme.css">
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="popup-header">
+    <img src="../assets/logo.png" alt="Tether Logo" class="logo">
+    <h1>Tether Inbox</h1>
+  </div>
+
+  <div class="main-area">
+    <!-- Signed-out state -->
+    <div id="signedOutView" class="centered-view" style="display:none;">
+      <img src="../assets/logo.png" alt="" class="hero-logo">
+      <p>Connect Google Drive to start saving LinkedIn contacts.</p>
+      <button id="connectBtn" class="btn-primary">Connect Google</button>
+    </div>
+
+    <!-- Contacts list -->
+    <div id="contactsList" style="display:none;"></div>
+
+    <!-- Raw JSON panel -->
+    <div id="jsonPanel" style="display:none;" class="json-panel">
+      <div class="panel-toolbar">
+        <span class="panel-title">Raw JSON</span>
+        <button id="closeJsonBtn" class="btn-close" title="Close">✕</button>
+      </div>
+      <pre id="jsonContent" class="json-content"></pre>
+    </div>
+
+    <!-- Edit contact panel -->
+    <div id="editPanel" style="display:none;" class="edit-panel">
+      <div class="panel-toolbar">
+        <span class="panel-title">Edit Contact</span>
+        <button id="closeEditBtn" class="btn-close" title="Close">✕</button>
+      </div>
+      <div class="edit-form">
+        <input type="hidden" id="editId">
+        <label class="field-label">Name</label>
+        <input type="text" id="editName" class="edit-input" placeholder="Full name">
+        <label class="field-label">Title</label>
+        <input type="text" id="editTitle" class="edit-input" placeholder="Job title">
+        <label class="field-label">Company</label>
+        <input type="text" id="editCompany" class="edit-input" placeholder="Company name">
+        <label class="field-label">LinkedIn URL</label>
+        <input type="text" id="editLinkedin" class="edit-input" placeholder="https://linkedin.com/in/...">
+        <label class="field-label">How We Met</label>
+        <input type="text" id="editHowWeMet" class="edit-input" placeholder="How you met">
+        <div class="edit-actions">
+          <button id="saveEditBtn" class="btn-primary btn-sm">Save Changes</button>
+          <button id="cancelEditBtn" class="btn-text">Cancel</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="popup-footer">
+    <div class="footer-left">
+      <button id="authBtn" class="btn-footer-auth">Sign in to Google</button>
+    </div>
+    <div class="footer-right">
+      <button id="syncBtn" class="btn-footer-icon" title="Sync from Google Drive">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 4v6h-6"/><path d="M1 20v-6h6"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>
+      </button>
+      <button id="jsonBtn" class="btn-footer-icon" title="View Raw JSON">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

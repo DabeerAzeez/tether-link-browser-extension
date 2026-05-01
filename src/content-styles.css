@@ -1,0 +1,59 @@
+.tether-btn-primary {
+  align-items: center;
+  background-color: #0a66c2;
+  border: 0;
+  border-radius: 1600px;
+  box-sizing: border-box;
+  color: #ffffff;
+  cursor: pointer;
+  display: inline-flex;
+  flex: 0 0 auto;
+  width: fit-content;
+  font-family: -apple-system, system-ui, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', 'Fira Sans', Ubuntu, Oxygen, 'Oxygen Sans', Cantarell, 'Droid Sans', 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Lucida Grande', Helvetica, Arial, sans-serif;
+  font-size: 1.6rem;
+  font-weight: 600;
+  justify-content: center;
+  line-height: 2rem;
+  min-height: 3.2rem;
+  min-width: 3.2rem;
+  padding: 0.6rem 1.6rem;
+  text-align: center;
+  transition-duration: 167ms;
+  transition-property: background-color, box-shadow, color;
+  transition-timing-function: cubic-bezier(0, 0, 0.2, 1);
+  vertical-align: middle;
+  margin-left: 8px;
+  gap: 6px;
+  white-space: nowrap;
+}
+
+.tether-btn-primary:hover {
+  background-color: #004182;
+}
+
+.tether-btn-success {
+  background-color: #057642 !important;
+}
+.tether-btn-success:hover {
+  background-color: #046236 !important;
+}
+
+.tether-btn-warning {
+  background-color: #f5c22b !important;
+  color: #191919 !important;
+}
+.tether-btn-warning:hover {
+  background-color: #d1a520 !important;
+}
+
+.tether-btn-error {
+  background-color: #cc1016 !important;
+}
+.tether-btn-error:hover {
+  background-color: #a00b10 !important;
+}
+
+.tether-btn-primary:disabled {
+  opacity: 0.8;
+  cursor: not-allowed;
+}
