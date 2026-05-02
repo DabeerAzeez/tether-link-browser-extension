@@ -1,30 +1,31 @@
-# Tether CRM - LinkedIn Connector
+# Tether Link - Universal Contact Capture
 
-A Chrome extension designed to scrape LinkedIn profile data and save it securely directly into the user's Google Drive `appDataFolder` as `tether_inbox.json`.
+Tether Link is a standalone Chrome Extension designed to act as a universal contact capture tool for the Tether app. It allows users to capture profile information from social media platforms and save it directly to a hidden folder in their Google Drive, from where the Tether app can access it.
 
-## Features
-- **One-Click Scraping**: Injects a native-looking "Save to Tether" button on LinkedIn profiles.
-- **Drive Integration**: Uses OAuth2 to save data into the hidden `appDataFolder`, keeping the user's main Google Drive clean.
-- **Deduplication**: Prevents saving the same profile URL multiple times.
-- **Tether Theming**: Uses the identical "Warm Earthy" and "Sage" CSS variables as the main Tether CRM app, supporting both Light and Dark modes.
-- **Options Page**: Allows developers and users to view the raw JSON data saved in Google Drive directly from the extension settings.
+## Supported Platforms
+- **LinkedIn**: Extract full name, profile URL, and profile image.
+- **X (Twitter)**: Extract display name, profile URL, and profile image.
+- **Instagram**: Extract name, profile URL, and profile image.
+- **Facebook**: Extract name, profile URL, and profile image.
 
-## Installation for Development
-1. Open Chrome and navigate to `chrome://extensions`.
-2. Enable **Developer mode** in the top right corner.
-3. Click **Load unpacked** and select the `TetherCRM-browser-extension` folder.
+## Key Features
+- **Intelligent Background Scanning**: Quietly scans the DOM of supported websites to extract contact details without injecting any UI elements into the host page.
+- **Popup Capture Form**: A clean, pre-filled form in the extension popup for reviewing and editing captured data before saving.
+- **Secure Google Drive Integration**: Uses `chrome.identity` to authenticate and save data into the hidden `appDataFolder`, keeping the main drive clean.
+- **Manual Fallback**: Support for manual entry when on unsupported websites or if scanning fails.
 
-## Extension ID Locking
-The Extension ID is hardcoded to `fomadmlljiokbbjlhecoohanoboohalp`. This is necessary to ensure OAuth flows using Google Cloud work flawlessly. 
+## Data Schema
+Contacts are saved as JSON objects in an array with the following structure:
 
-This ID is locked by the `key` field inside `manifest.json`. The key was generated from the `.pem` file associated with this project.
-
-### How to generate a key (if you need a new ID in the future):
-1. Pack the extension for the very first time via `chrome://extensions` -> "Pack extension".
-2. Chrome will generate a `.crx` file and a `.pem` private key file.
-3. To extract the public key string for `manifest.json`, run the following command against your `.pem` file:
-   ```bash
-   openssl rsa -in "your-extension.pem" -pubout -outform DER | openssl base64 -A
-   ```
-4. Copy the output and place it in the `"key": "..."` field of your `manifest.json`. 
-5. Delete the `.pem` file to keep it secure, as you no longer need it once the key is in the manifest.
+```json
+{
+  "id": "uuid-v4-string",
+  "name": "String (e.g., 'Melissa Tran')",
+  "profilePhotoUrl": "String (e.g., 'https://...')",
+  "website": "String (e.g., '[https://linkedin.com/in/meltran](https://linkedin.com/in/meltran)')",
+  "websiteLabel": "String (e.g., 'LinkedIn', 'X', 'Instagram')",
+  "howWeMet": "String",
+  "notes": "String",
+  "dateCaptured": "ISO-8601 Timestamp"
+}
+```
