@@ -16,10 +16,14 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
   }
 
   if (message.type === 'SIGN_IN') {
+    console.log('Received SIGN_IN request');
     chrome.identity.getAuthToken({ interactive: true }, (token) => {
       if (chrome.runtime.lastError || !token) {
-        sendResponse({ success: false, error: chrome.runtime.lastError?.message || 'No token' });
+        const error = chrome.runtime.lastError?.message || 'No token';
+        console.error('SIGN_IN error:', error);
+        sendResponse({ success: false, error: error });
       } else {
+        console.log('SIGN_IN success, token obtained');
         sendResponse({ success: true });
       }
     });
@@ -204,15 +208,20 @@ async function findInboxFile(token) {
   const response = await fetch(url, {
     headers: { 'Authorization': 'Bearer ' + token }
   });
+  if (!response.ok) {
+    const errorData = await response.json().catch(() => ({}));
+    throw new Error(errorData.error?.message || `HTTP error! status: ${response.status}`);
+  }
   const data = await response.json();
-  if (data.error) throw new Error(data.error.message);
   return data.files && data.files.length > 0 ? data.files[0] : null;
 }
 
 async function downloadFileContent(token, fileId) {
+  if (!fileId) throw new Error("Missing fileId for download");
   const response = await fetch(`https://www.googleapis.com/drive/v3/files/${fileId}?alt=media`, {
     headers: { 'Authorization': 'Bearer ' + token }
   });
+  if (!response.ok) throw new Error(`Failed to download file: ${response.statusText}`);
   return await response.text();
 }
 
