@@ -58,6 +58,24 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
     return true;
   }
 
+  if (message.type === 'GET_USER_PROFILE') {
+    chrome.identity.getAuthToken({ interactive: false }, async (token) => {
+      if (chrome.runtime.lastError || !token) {
+        return sendResponse({ success: false, error: 'Not signed in' });
+      }
+      try {
+        const response = await fetch('https://www.googleapis.com/oauth2/v2/userinfo', {
+          headers: { 'Authorization': 'Bearer ' + token }
+        });
+        const data = await response.json();
+        sendResponse({ success: true, profile: data });
+      } catch (e) {
+        sendResponse({ success: false, error: e.message });
+      }
+    });
+    return true;
+  }
+
   if (message.type === 'SYNC_FROM_DRIVE') {
     chrome.identity.getAuthToken({ interactive: false }, async (token) => {
       if (chrome.runtime.lastError || !token) {
@@ -151,10 +169,11 @@ async function handleSaveContact(newContact) {
           }
         }
 
-        newContact.id = 'linkedin/' + Date.now() + Math.floor(Math.random() * 1000);
+        newContact.id = crypto.randomUUID ? crypto.randomUUID() : 'id_' + Date.now() + Math.floor(Math.random() * 1000);
+        if (!newContact.dateCaptured) newContact.dateCaptured = new Date().toISOString();
 
         const isDuplicate = inboxContent.contacts.some(c =>
-          c.linkedin && newContact.linkedin && c.linkedin === newContact.linkedin
+          c.website && newContact.website && c.website === newContact.website
         );
 
         if (isDuplicate) {

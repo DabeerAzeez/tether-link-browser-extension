@@ -1,76 +1,126 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
   <meta charset="utf-8">
+  <title>Tether Link</title>
+  <link rel="icon" type="image/png" href="../assets/logo.png">
   <link rel="stylesheet" href="theme.css">
   <link rel="stylesheet" href="popup.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 </head>
 <body>
-  <div class="popup-header">
-    <img src="../assets/logo.png" alt="Tether Logo" class="logo">
-    <h1>Tether Inbox</h1>
+  <!-- Logged Out View -->
+  <div id="signedOutView" class="full-view flex-center">
+    <div class="auth-card">
+      <img src="../assets/logo.png" alt="Tether Logo" class="hero-logo">
+      <h2>Welcome to Tether Link</h2>
+      <p>Connect your Google Drive to capture contacts instantly.</p>
+      <button id="connectBtn" class="btn-primary">Sign in with Google</button>
+    </div>
   </div>
 
-  <div class="main-area">
-    <!-- Signed-out state -->
-    <div id="signedOutView" class="centered-view" style="display:none;">
-      <img src="../assets/logo.png" alt="" class="hero-logo">
-      <p>Connect Google Drive to start saving LinkedIn contacts.</p>
-      <button id="connectBtn" class="btn-primary">Connect Google</button>
-    </div>
-
-    <!-- Contacts list -->
-    <div id="contactsList" style="display:none;"></div>
-
-    <!-- Raw JSON panel -->
-    <div id="jsonPanel" style="display:none;" class="json-panel">
-      <div class="panel-toolbar">
-        <span class="panel-title">Raw JSON</span>
-        <button id="closeJsonBtn" class="btn-close" title="Close">✕</button>
+  <!-- Logged In Layout -->
+  <div id="appLayout" style="display:none;" class="app-layout">
+    <header class="app-header">
+      <div class="header-left">
+        <img src="../assets/logo.png" alt="Logo" class="nav-logo">
+        <h1 class="nav-title">Tether Link</h1>
       </div>
-      <pre id="jsonContent" class="json-content"></pre>
-    </div>
-
-    <!-- Edit contact panel -->
-    <div id="editPanel" style="display:none;" class="edit-panel">
-      <div class="panel-toolbar">
-        <span class="panel-title">Edit Contact</span>
-        <button id="closeEditBtn" class="btn-close" title="Close">✕</button>
+      <div class="header-right">
+        <img id="userProfilePic" src="../assets/logo.png" class="user-avatar" title="Account Settings">
       </div>
-      <div class="edit-form">
-        <input type="hidden" id="editId">
-        <label class="field-label">Name</label>
-        <input type="text" id="editName" class="edit-input" placeholder="Full name">
-        <label class="field-label">Title</label>
-        <input type="text" id="editTitle" class="edit-input" placeholder="Job title">
-        <label class="field-label">Company</label>
-        <input type="text" id="editCompany" class="edit-input" placeholder="Company name">
-        <label class="field-label">LinkedIn URL</label>
-        <input type="text" id="editLinkedin" class="edit-input" placeholder="https://linkedin.com/in/...">
-        <label class="field-label">How We Met</label>
-        <input type="text" id="editHowWeMet" class="edit-input" placeholder="How you met">
-        <div class="edit-actions">
-          <button id="saveEditBtn" class="btn-primary btn-sm">Save Changes</button>
-          <button id="cancelEditBtn" class="btn-text">Cancel</button>
+    </header>
+
+    <main class="app-main">
+      <!-- Inbox Tab -->
+      <section id="tab-inbox" class="tab-content active">
+        <div class="tab-header">
+          <h2>Pending Contacts</h2>
+          <button id="syncBtn" class="btn-icon" title="Sync">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 4v6h-6"/><path d="M1 20v-6h6"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>
+          </button>
         </div>
-      </div>
-    </div>
-  </div>
+        <div id="contactsList" class="contacts-list"></div>
+      </section>
 
-  <div class="popup-footer">
-    <div class="footer-left">
-      <button id="authBtn" class="btn-footer-auth">Sign in to Google</button>
-    </div>
-    <div class="footer-right">
-      <button id="syncBtn" class="btn-footer-icon" title="Sync from Google Drive">
-        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 4v6h-6"/><path d="M1 20v-6h6"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>
-      </button>
-      <button id="jsonBtn" class="btn-footer-icon" title="View Raw JSON">
-        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
-      </button>
-    </div>
-  </div>
+      <!-- Capture Tab -->
+      <section id="tab-capture" class="tab-content">
+        <div class="tab-header">
+          <h2 id="captureTitle">Capture Contact</h2>
+        </div>
+        <div class="capture-form">
+          <div class="form-group flex-row align-center">
+            <div class="avatar-preview-wrapper">
+              <img id="capPhotoPreview" src="" style="display:none;">
+              <div id="capPhotoFallback" class="avatar-fallback" style="display:none;"></div>
+            </div>
+            <div class="flex-col w-100">
+              <label>Name</label>
+              <input type="text" id="capName" placeholder="E.g., John Doe">
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Platform</label>
+            <select id="capLabel">
+              <option value="LinkedIn">LinkedIn</option>
+              <option value="X">X (Twitter)</option>
+              <option value="Instagram">Instagram</option>
+              <option value="Facebook">Facebook</option>
+              <option value="Other">Other</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Profile URL</label>
+            <input type="text" id="capUrl" placeholder="https://...">
+          </div>
+          <div class="form-group">
+            <label>How we met</label>
+            <input type="text" id="capMet" placeholder="Where did you connect?">
+          </div>
+          <div class="form-group">
+            <label>Notes</label>
+            <textarea id="capNotes" rows="3" placeholder="Additional details..."></textarea>
+          </div>
+          <input type="hidden" id="capPhotoUrl">
+          <button id="saveCaptureBtn" class="btn-primary mt-auto">Save to Inbox</button>
+        </div>
+      </section>
 
+      <!-- Settings Tab -->
+      <section id="tab-settings" class="tab-content">
+        <div class="tab-header">
+          <h2>Settings</h2>
+          <button id="authBtn" class="btn-text text-danger">Sign Out</button>
+        </div>
+        <div class="settings-menu">
+          <div class="settings-group">
+            <h3>Developer Options</h3>
+            <button id="jsonBtn" class="btn-secondary w-100">View Raw JSON</button>
+          </div>
+        </div>
+        <div id="jsonPanel" style="display:none;" class="json-panel mt-2">
+          <pre id="jsonContent"></pre>
+        </div>
+      </section>
+    </main>
+
+    <footer class="app-footer">
+      <nav class="bottom-nav">
+        <button class="nav-btn active" data-target="tab-inbox">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 16 12 14 15 10 15 8 12 2 12"></polyline><path d="M5.45 5.11L2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"></path></svg>
+          <span>Inbox</span>
+        </button>
+        <button class="nav-btn" data-target="tab-capture">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><polyline points="21 15 16 10 5 21"></polyline></svg>
+          <span>Capture</span>
+        </button>
+        <button class="nav-btn" data-target="tab-settings">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+          <span>Settings</span>
+        </button>
+      </nav>
+    </footer>
+  </div>
   <script src="popup.js"></script>
 </body>
 </html>
